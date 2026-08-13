@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  font-family: 'JetBrains Mono', monospace;
+  --bg: #050505;
+  --card: #0d0d0d;
+  --blue: #f5a623; /* Bloomberg Amber/Orange as main action color */
+  --lblue: #ffb742;
+  --border: #222222;
+  --border-light: #333333;
+  --text: #d1d5db;
+  --text-bright: #ffffff;
+  --muted: #6b7280;
+  --green: #00ff41; /* Terminal green */
+  --red: #ff3333;
+  --amber: #f5a623;
+  --cyan: #00e5ff;
+  --shadow: rgba(0, 0, 0, 0.8);
+  --panel-bg: #0d0d0d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+img,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(245, 166, 35, 0.3);
+  color: var(--text-bright);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.container {
+  width: min(1300px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+.btn,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--blue);
+  border-radius: 0px;
+  padding: 10px 16px;
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--blue);
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.btn:hover,
+.button:hover {
+  background: var(--lblue);
+  border-color: var(--lblue);
+  box-shadow: 0 0 10px rgba(245, 166, 35, 0.3);
+}
+
+.outline {
+  background: transparent;
+  color: var(--blue);
+}
+
+.outline:hover {
+  background: rgba(245, 166, 35, 0.1);
+  color: var(--lblue);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: clamp(1.8rem, 2vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--text-bright);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+}
+
+.section-subtitle {
+  margin: 0;
+  max-width: 720px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Base Terminal Inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"] {
+  width: 100%;
+  border-radius: 0 !important;
+  border: 1px solid var(--border) !important;
+  padding: 10px 14px !important;
+  background: #000 !important;
+  color: var(--cyan) !important;
+  transition: border-color 0.2s;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 5px rgba(245, 166, 35, 0.2);
+}
+
+/* Range sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type="range"]:focus {
+  outline: none;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: var(--border-light);
+}
+input[type="range"]::-webkit-slider-thumb {
+  height: 14px;
+  width: 8px;
+  border-radius: 0;
+  background: var(--blue);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -5px;
+}
+
+/* Utility for glow */
+.text-cyan { color: var(--cyan); }
+.text-green { color: var(--green); text-shadow: 0 0 5px rgba(0,255,65,0.4); }
+.text-red { color: var(--red); text-shadow: 0 0 5px rgba(255,51,51,0.4); }
+.text-amber { color: var(--amber); }
+
+/* Blinking cursor effect */
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--blue);
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Top border accent for panels */
+.panel-accent {
+  border-top: 2px solid var(--blue);
+}
+
+/* ──────────────────────────────────────────────
+   Responsive breakpoints
+   ────────────────────────────────────────────── */
+
+/* Tablet and below: collapse dashboard grid to single column */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .section-title {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+  }
+}
+
+/* Mobile: compact navbar */
+@media (max-width: 640px) {
+  header .container {
+    flex-wrap: wrap;
+    height: auto !important;
+    padding: 8px 0;
+    gap: 8px;
+  }
+
+  /* Hide the SYS_TIME clock on very small screens */
+  header span[style*="SYS_TIME"],
+  header .sys-time {
+    display: none;
+  }
+}
+
+/* Ensure cards and table cells don't overflow on small screens */
+@media (max-width: 480px) {
+  .card {
+    padding: 16px !important;
+  }
+
+  table {
+    font-size: 0.8rem;
+  }
+
+  td, th {
+    padding: 8px 4px !important;
+  }
+}

@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+optionflow.db
+.env
+*.db
+.venv/
+.pytest_cache/
