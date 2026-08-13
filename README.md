@@ -202,5 +202,4 @@ This project implements the Black-Scholes framework :
 
 ## Author
 
-**Het Selarka**
-**IIITH**
+**Vishesh Shah**
